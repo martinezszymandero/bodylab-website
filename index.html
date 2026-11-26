@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BODYLAB — body analytics. Track your metrics, understand your progress and make more informed decisions.">
+  <meta name="theme-color" content="#081321">
+  <title>BODYLAB — Understand your body. Own your progress.</title>
+  <style>
+    :root{--bg:#081321;--panel:#0d1b2d;--surface:#111f33;--surface2:#172941;--cyan:#22d3ee;--blue:#3b82f6;--text:#f1f5f9;--muted:#94a3b8;--line:#263b54;--green:#34d399}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(148,163,184,.12)}
+    .brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:.11em}.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#061321;box-shadow:0 0 28px #22d3ee35}
+    .brand-mark svg{width:21px;height:21px}.navlinks{display:flex;align-items:center;gap:30px;color:#b8c5d5;font-size:13px}.navlinks a:hover{color:var(--cyan)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:13px 19px;font-size:13px;font-weight:750;transition:.2s;border:1px solid transparent}
+    .btn-primary{background:var(--cyan);color:#061321;box-shadow:0 8px 28px #22d3ee20}.btn-primary:hover{background:#67e8f9;transform:translateY(-2px)}
+    .btn-secondary{border-color:#3a506b;color:#e2e8f0;background:#101e30}.btn-secondary:hover{border-color:var(--cyan)}
+    .hero{padding:92px 0 82px;display:grid;grid-template-columns:1.04fr .96fr;gap:60px;align-items:center;position:relative}
+    .hero:before{content:"";position:absolute;width:480px;height:480px;right:4%;top:0;background:radial-gradient(circle,#0e749044,transparent 68%);pointer-events:none;filter:blur(10px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    h1{font-size:clamp(42px,5.2vw,66px);line-height:1.05;letter-spacing:-.055em;margin:22px 0 22px;max-width:650px}
+    h1 span{background:linear-gradient(95deg,var(--cyan),#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:17px;color:#a6b5c8;max-width:530px;line-height:1.8;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+    .micro{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;color:#8193a9;font-size:11px}.micro span{display:flex;align-items:center;gap:7px}.check{color:var(--green);font-weight:900}
+    .dashboard{position:relative;background:linear-gradient(145deg,#12243a,#0b192b);border:1px solid #29415c;border-radius:20px;padding:20px;box-shadow:0 30px 90px #0007,0 0 60px #22d3ee0b;z-index:1}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dash-title{font-size:11px;font-weight:800;letter-spacing:.1em;color:#dce7f4}.live{font-size:9px;color:var(--green);border:1px solid #34d39944;border-radius:20px;padding:5px 9px;letter-spacing:.1em}
+    .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.metric{background:#172941;border:1px solid #2a405b;border-radius:13px;padding:16px}.metric small{display:block;color:#93a7bd;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.metric strong{display:block;font-size:31px;letter-spacing:-.04em;margin:3px 0;color:var(--cyan)}.metric em{font-size:10px;color:#8fa2b8;font-style:normal}
+    .chart{margin-top:12px;background:#12243a;border:1px solid #2a405b;border-radius:13px;padding:16px}.chart-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700}.chart-head span:last-child{font-size:9px;color:#8498b0;font-weight:500}
+    .bars{height:105px;display:flex;align-items:end;gap:9px;padding:15px 5px 2px;border-bottom:1px solid #38506b}.bars i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--cyan),#2563eb);opacity:.88;box-shadow:0 0 14px #22d3ee20}
+    .chart-foot{display:flex;justify-content:space-between;color:#71859d;font-size:9px;margin-top:8px}
+    .section{padding:82px 0;border-top:1px solid rgba(148,163,184,.12)}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.kicker{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.section h2{font-size:clamp(30px,3.5vw,42px);letter-spacing:-.04em;line-height:1.15;margin:12px 0}.section-head p{color:var(--muted);font-size:14px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:linear-gradient(145deg,#111f33,#0c192a);border:1px solid var(--line);border-radius:15px;padding:24px;min-height:190px}.icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#22d3ee14;color:var(--cyan);font-size:18px;margin-bottom:18px}.feature h3{font-size:15px;margin:0 0 8px}.feature p{font-size:12px;color:var(--muted);margin:0;line-height:1.75}
+    .insight{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.insight-panel{background:linear-gradient(145deg,#102139,#0b192a);border:1px solid #29415c;border-radius:18px;padding:25px}.insight-line{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #263b54;font-size:12px}.insight-line:last-child{border:0}.insight-line span{color:var(--muted)}.insight-line b{color:#dbeafe}.insight-copy h2{font-size:36px;line-height:1.15;letter-spacing:-.04em;margin:12px 0}.insight-copy p{font-size:14px;color:var(--muted);line-height:1.8}
+    .cta{padding:58px 30px;text-align:center;border:1px solid #28506a;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#0e749044,transparent 65%),#0d1b2d}.cta h2{font-size:36px;letter-spacing:-.04em;margin:8px 0 12px}.cta p{color:var(--muted);font-size:14px;margin:0 auto 24px;max-width:560px}
+    footer{padding:35px 0;color:#71849b;font-size:11px}.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid rgba(148,163,184,.12);padding-top:25px}.foot strong{color:#cbd5e1;letter-spacing:.12em}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:38px;padding:65px 0}.hero-copy{max-width:680px}.dashboard{max-width:600px;width:100%;margin:auto}.insight{grid-template-columns:1fr;gap:30px}.feature-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}.nav{height:68px}.navlinks{gap:14px}.navlinks a:not(.btn){display:none}.navlinks .btn{padding:10px 13px}.hero{padding:54px 0}.lead{font-size:15px}h1{font-size:44px}.feature-grid{grid-template-columns:1fr}.section{padding:62px 0}.metric strong{font-size:27px}.foot{align-items:flex-start;flex-direction:column}.cta{padding:42px 20px}.cta h2{font-size:29px}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#" aria-label="BODYLAB home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>BODYLAB</a>
+    <nav class="navlinks"><a href="#platform">Platform</a><a href="#features">Features</a><a href="#insights">Insights</a><a class="btn btn-primary" href="https://bodylab-dark-theme.streamlit.app/">Open app <span>↗</span></a></nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="dot"></i> BODY ANALYTICS PLATFORM</div>
+        <h1>Understand your body.<br><span>Own your progress.</span></h1>
+        <p class="lead">Track your body metrics, discover meaningful insights and make more informed decisions about your health and fitness journey.</p>
+        <div class="actions"><a class="btn btn-primary" href="https://bodylab-dark-theme.streamlit.app/">Explore BODYLAB <span>→</span></a><a class="btn btn-secondary" href="#features">Discover the platform</a></div>
+        <div class="micro"><span><b class="check">✓</b> Personal body metrics</span><span><b class="check">✓</b> Progress tracking</span><span><b class="check">✓</b> Data-driven insights</span></div>
+      </div>
+      <div class="dashboard" aria-label="Illustrative body analytics dashboard preview">
+        <div class="dash-top"><div class="dash-title">BODY COMPOSITION OVERVIEW</div><div class="live">● ANALYTICS PREVIEW</div></div>
+        <div class="metric-grid">
+          <div class="metric"><small>BMI INDEX</small><strong>22.8</strong><em>Normal range · example</em></div>
+          <div class="metric"><small>BODY TREND</small><strong>↘ 2.4%</strong><em>Illustrative trend</em></div>
+          <div class="metric"><small>WHtR</small><strong>0.46</strong><em>Example metric</em></div>
+          <div class="metric"><small>ENERGY NEEDS</small><strong>2,180</strong><em>kcal · example</em></div>
+        </div>
+        <div class="chart"><div class="chart-head">Your progress <span>Illustrative visualization</span></div><div class="bars"><i style="height:32%"></i><i style="height:43%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:49%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:78%"></i><i style="height:72%"></i><i style="height:91%"></i><i style="height:83%"></i><i style="height:100%"></i></div><div class="chart-foot"><span>START</span><span>CONSISTENCY OVER TIME</span><span>NOW</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="platform">
+      <div class="wrap section-head"><div class="kicker">A clearer picture</div><h2>Your body. Your data. A better perspective.</h2><p>BODYLAB brings essential body measurements and useful analysis together in one clear, easy-to-understand workspace.</p></div>
+      <div class="wrap feature-grid" id="features">
+        <article class="feature"><div class="icon">⌁</div><h3>Body metrics</h3><p>Explore BMI, WHtR and WHR indicators alongside key measurements that help you understand your body.</p></article>
+        <article class="feature"><div class="icon">◷</div><h3>Progress history</h3><p>Keep your measurements organised and follow changes over time instead of relying on a single snapshot.</p></article>
+        <article class="feature"><div class="icon">⌘</div><h3>Energy insights</h3><p>Understand estimated BMR and TDEE values and use them as helpful context for your goals.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="insights">
+      <div class="wrap insight">
+        <div class="insight-copy"><div class="kicker">Beyond the numbers</div><h2>Turn measurements into meaningful insights.</h2><p>Numbers matter most when you can put them into context. BODYLAB helps connect your measurements, trends and calculated indicators in one structured view.</p><a class="btn btn-primary" href="https://bodylab-dark-theme.streamlit.app/">Open BODYLAB <span>→</span></a></div>
+        <div class="insight-panel"><div class="dash-title">BODY ANALYSIS · OVERVIEW</div><div class="insight-line"><span>Body metrics</span><b>Structured overview</b></div><div class="insight-line"><span>Measurement history</span><b>Progress over time</b></div><div class="insight-line"><span>Smart analysis</span><b>Contextual insights</b></div><div class="insight-line"><span>Personal dashboard</span><b>One clear workspace</b></div></div>
+      </div>
+    </section>
+
+    <section class="wrap section" style="border:0;padding-top:20px">
+      <div class="cta"><div class="kicker">Start exploring</div><h2>Make your progress measurable.</h2><p>Get a clearer view of your body metrics and follow your progress with BODYLAB.</p><a class="btn btn-primary" href="https://bodylab-dark-theme.streamlit.app/">Launch the application <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><div><strong>BODYLAB</strong><div style="margin-top:7px">Body Analytics Platform</div></div><div>BODYLAB provides informational estimates and is not a substitute for professional medical advice.</div><div>© <span id="year">2026</span> BODYLAB</div></div></footer>
+</body>
+</html>
